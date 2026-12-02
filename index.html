@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時鐘小達人｜一年級整點與半點互動樂園</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">🕒</div>
+      <div>
+        <h1>時鐘小達人樂園</h1>
+        <p class="subtitle">認識短針與長針，輕鬆學會「整點」和「半點」！</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="star-pill" title="累積獲得的星星">
+        <span class="star-icon" aria-hidden="true">★</span>
+        <span id="total-stars">0</span>
+        <span class="star-label">顆星星</span>
+      </div>
+      <button id="toggle-voice" class="tool-btn active" type="button" aria-pressed="true" title="切換語音朗讀">
+        <span class="btn-ico" aria-hidden="true">🗣️</span>
+        <span>語音：開</span>
+      </button>
+      <button id="toggle-sound" class="tool-btn active" type="button" aria-pressed="true" title="切換音效">
+        <span class="btn-ico" aria-hidden="true">🔊</span>
+        <span>音效：開</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="module-nav" aria-label="學習單元選單">
+    <button class="nav-tab active" data-tab="explore" type="button">
+      <span class="tab-num">1</span>
+      <span class="tab-text">認識時鐘</span>
+    </button>
+    <button class="nav-tab" data-tab="read" type="button">
+      <span class="tab-num">2</span>
+      <span class="tab-text">看鐘讀時</span>
+    </button>
+    <button class="nav-tab" data-tab="set" type="button">
+      <span class="tab-num">3</span>
+      <span class="tab-text">動手撥鐘</span>
+    </button>
+    <button class="nav-tab" data-tab="match" type="button">
+      <span class="tab-num">4</span>
+      <span class="tab-text">作息配對</span>
+    </button>
+    <button class="nav-tab" data-tab="quiz" type="button">
+      <span class="tab-num">5</span>
+      <span class="tab-text">闖關挑戰</span>
+    </button>
+  </nav>
+
+  <main class="app-container">
+    <!-- =====================================================
+         單元 1：認識時鐘（互動探索鐘＋長短針秘密＋一日作息）
+         ===================================================== -->
+    <section id="tab-explore" class="module-panel active" aria-labelledby="explore-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="explore-heading">認識時鐘好朋友：短針與長針</h2>
+          <p>拖動時鐘上的<strong class="txt-sky">藍長針</strong>或<strong class="txt-coral">紅短針</strong>，觀察整點與半點的秘密！</p>
+        </div>
+        <div class="mode-switches">
+          <div class="seg-group" role="group" aria-label="白天或晚上">
+            <button id="explore-period-am" class="seg-btn active" type="button">☀️ 白天</button>
+            <button id="explore-period-pm" class="seg-btn" type="button">🌙 晚上</button>
+          </div>
+          <button id="explore-speak-btn" class="speak-pill" type="button">
+            <span aria-hidden="true">🔈</span> 唸給我聽
+          </button>
+        </div>
+      </div>
+
+      <div class="explore-grid">
+        <!-- 左卡：大型互動教具鐘 -->
+        <div class="card clock-stage-card">
+          <div class="hand-legend" aria-label="指針說明">
+            <span class="legend-chip chip-hour">
+              <span class="chip-dot dot-coral"></span>
+              <span><strong>短針</strong>＝看「幾點」（時）</span>
+            </span>
+            <span class="legend-chip chip-min">
+              <span class="chip-dot dot-sky"></span>
+              <span><strong>長針</strong>＝看「整 / 半」（分）</span>
+            </span>
+          </div>
+
+          <div class="clock-interactive-wrap">
+            <div id="explore-clock-mount" class="clock-mount" aria-label="互動探索時鐘"></div>
+            <p class="drag-tip">👆 可以直接拖動指針，或點鐘面上的數字！</p>
+          </div>
+
+          <div class="clock-controls-row">
+            <button id="explore-prev-hr" class="ctrl-btn" type="button">⬅️ 上 1 小時</button>
+            <button id="explore-toggle-half" class="ctrl-btn ctrl-accent" type="button">🔄 切換 整點 / 半點</button>
+            <button id="explore-next-hr" class="ctrl-btn" type="button">下 1 小時 ➡️</button>
+            <button id="explore-random" class="ctrl-btn ctrl-sunny" type="button">🎲 隨機看看</button>
+          </div>
+
+          <label class="helper-toggle">
+            <input id="explore-helper-check" type="checkbox" checked />
+            <span>顯示「短針區間提示」扇形（幫助看懂半點時短針在哪裡）</span>
+          </label>
+        </div>
+
+        <!-- 右卡：同步讀法＋半點秘密＋生活作息 -->
+        <div class="explore-info-col">
+          <div class="card readout-card">
+            <div class="readout-badges">
+              <span id="explore-type-pill" class="type-pill pill-oclock">整點</span>
+              <span id="explore-period-pill" class="period-pill">☀️ 早上 / 上午</span>
+            </div>
+
+            <div class="readout-main">
+              <div class="cn-time-box">
+                <span id="explore-cn-time" class="cn-time-big">3 點鐘</span>
+                <span id="explore-zy-hint" class="zy-tag">ㄙㄢ ㄉㄧㄢˇ ㄓㄥˇ</span>
+              </div>
+              <div class="digital-clock" aria-label="電子鐘顯示">
+                <span class="digital-caption">電子鐘</span>
+                <span id="explore-digital" class="digital-digits">03:00</span>
+              </div>
+            </div>
+
+            <div id="explore-explain-box" class="explain-callout">
+              <div class="explain-icon" aria-hidden="true">💡</div>
+              <p id="explore-explain-text">
+                長針指在 <strong>12</strong>，短針指在 <strong>3</strong>，現在是 <strong>3 點整</strong>！
+              </p>
+            </div>
+          </div>
+
+          <div class="card routine-card">
+            <div class="card-title-row">
+              <h3>生活時光機：這時候在做什麼？</h3>
+            </div>
+            <div class="routine-preview">
+              <div id="explore-routine-emoji" class="routine-emoji" aria-hidden="true">🏫</div>
+              <div class="routine-text-wrap">
+                <div id="explore-routine-title" class="routine-title">下午 3 點・準備放學回家囉！</div>
+                <p id="explore-routine-desc" class="routine-desc">整理書包、和同學老師說再見，準備回家吃點心。</p>
+              </div>
+            </div>
+            <div class="quick-presets-label">點一點看看常見作息時間：</div>
+            <div id="explore-presets" class="preset-chips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         單元 2：看鐘讀時（整點 / 半點 選擇練習）
+         ===================================================== -->
+    <section id="tab-read" class="module-panel" aria-labelledby="read-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="read-heading">看時鐘猜時間：現在是幾點？</h2>
+          <p>先看<strong class="txt-sky">長針</strong>指在 12（整點）還是 6（半點），再看<strong class="txt-coral">短針</strong>指著哪裡！</p>
+        </div>
+        <div class="mode-switches">
+          <div class="seg-group" role="group" aria-label="讀時難度">
+            <button class="seg-btn read-filter" data-mode="oclock" type="button">只練整點</button>
+            <button class="seg-btn read-filter" data-mode="half" type="button">只練半點</button>
+            <button class="seg-btn read-filter active" data-mode="mixed" type="button">整點＋半點</button>
+          </div>
+          <button id="read-speak-btn" class="speak-pill" type="button">
+            <span aria-hidden="true">🔈</span> 唸提示
+          </button>
+        </div>
+      </div>
+
+      <div class="practice-layout">
+        <div class="card clock-display-card">
+          <div class="streak-bar">
+            <span>連續答對：<strong id="read-streak">0</strong> 題</span>
+            <label class="mini-switch">
+              <input id="read-show-digital" type="checkbox" checked />
+              <span>選項顯示電子鐘</span>
+            </label>
+          </div>
+          <div id="read-clock-mount" class="clock-mount" aria-label="題目時鐘"></div>
+          <div class="hint-actions">
+            <button id="read-hint-btn" class="mini-action-btn" type="button">💡 看指針小提示</button>
+          </div>
+        </div>
+
+        <div class="card answer-panel-card">
+          <div class="question-prompt-box">
+            <span class="prompt-badge">選出正確的時間</span>
+            <p class="prompt-main">請問時鐘現在是幾點呢？</p>
+          </div>
+
+          <div id="read-options-grid" class="time-options-grid"></div>
+
+          <div id="read-feedback" class="feedback-banner" aria-live="polite">
+            先看看長針指在 12 還是 6，再點選答案喔！
+          </div>
+
+          <div class="action-row">
+            <button id="read-next-btn" class="primary-btn" type="button">下一題 ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         單元 3：動手撥鐘（把時鐘撥到指定時間）
+         ===================================================== -->
+    <section id="tab-set" class="module-panel" aria-labelledby="set-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="set-heading">我是小鐘錶師：動手撥出正確時間！</h2>
+          <p>看題目給的時間，拖動指針或用按鈕把時鐘撥到正確位置，再按「檢查答案」。</p>
+        </div>
+        <div class="mode-switches">
+          <div class="seg-group" role="group" aria-label="撥鐘難度">
+            <button class="seg-btn set-filter" data-mode="oclock" type="button">只練整點</button>
+            <button class="seg-btn set-filter" data-mode="half" type="button">只練半點</button>
+            <button class="seg-btn set-filter active" data-mode="mixed" type="button">整點＋半點</button>
+          </div>
+          <button id="set-speak-btn" class="speak-pill" type="button">
+            <span aria-hidden="true">🔈</span> 唸題目
+          </button>
+        </div>
+      </div>
+
+      <div class="practice-layout">
+        <div class="card clock-stage-card">
+          <div class="streak-bar">
+            <span>連續答對：<strong id="set-streak">0</strong> 題</span>
+            <span class="mini-status">目前撥到：<strong id="set-current-preview">12 點整</strong></span>
+          </div>
+          <div id="set-clock-mount" class="clock-mount" aria-label="可撥動答題時鐘"></div>
+          <div class="clock-controls-row">
+            <button id="set-prev-hr" class="ctrl-btn" type="button">⬅️ 短針 -1</button>
+            <button id="set-toggle-half" class="ctrl-btn ctrl-accent" type="button">🔄 長針 12 / 6</button>
+            <button id="set-next-hr" class="ctrl-btn" type="button">短針 +1 ➡️</button>
+          </div>
+        </div>
+
+        <div class="card target-panel-card">
+          <div class="target-mission-box">
+            <span class="prompt-badge badge-lavender">任務目標</span>
+            <p class="mission-lead">請把時鐘撥到：</p>
+            <div id="set-target-cn" class="target-cn-big">7 點半</div>
+            <div id="set-target-digital" class="target-digital-pill">07:30</div>
+            <p id="set-target-story" class="target-story">☀️ 早上七點半，背起書包準備上學去！</p>
+          </div>
+
+          <div id="set-feedback" class="feedback-banner" aria-live="polite">
+            拖動藍色長針指到 12（整點）或 6（半點），再調整紅色短針喔！
+          </div>
+
+          <div class="action-row two-cols">
+            <button id="set-hint-btn" class="secondary-btn" type="button">👻 看虛線提示</button>
+            <button id="set-check-btn" class="primary-btn btn-mint" type="button">✅ 檢查答案</button>
+          </div>
+          <div class="action-row">
+            <button id="set-next-btn" class="primary-btn" type="button" style="display: none;">挑戰下一題 ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         單元 4：作息配對（生活情境卡 × 指針時鐘連連看）
+         ===================================================== -->
+    <section id="tab-match" class="module-panel" aria-labelledby="match-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="match-heading">生活作息配對屋：什麼時候做什麼事？</h2>
+          <p>先點一張左邊的「生活時間卡」，再點右邊對應的「指針時鐘」，把四組全部配對起來！</p>
+        </div>
+        <div class="mode-switches">
+          <label class="mini-switch card-switch">
+            <input id="match-show-digital" type="checkbox" checked />
+            <span>卡片顯示電子鐘</span>
+          </label>
+          <button id="match-new-round" class="primary-btn compact-btn" type="button">🔄 換一組作息</button>
+        </div>
+      </div>
+
+      <div class="card match-arena-card">
+        <div class="match-progress-row">
+          <span>已完成配對：<strong id="match-done-count">0</strong> / 4 組</span>
+          <span id="match-status-pill" class="match-tip-pill">👇 請先選一張左邊的生活卡片</span>
+        </div>
+
+        <div class="match-columns">
+          <div id="match-left-col" class="match-col" aria-label="生活時間卡片"></div>
+          <div id="match-right-col" class="match-col match-clocks-grid" aria-label="指針時鐘卡片"></div>
+        </div>
+
+        <div id="match-feedback" class="feedback-banner" aria-live="polite">
+          配對全部完成可以獲得 2 顆星星喔！
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         單元 5：闖關挑戰（8 題綜合測驗）
+         ===================================================== -->
+    <section id="tab-quiz" class="module-panel" aria-labelledby="quiz-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="quiz-heading">時間小達人闖關賽</h2>
+          <p>一共 8 關！包含看鐘讀時、動手撥鐘和生活時間題，準備好拿獎盃了嗎？</p>
+        </div>
+        <div class="mode-switches">
+          <div class="seg-group" role="group" aria-label="挑戰範圍">
+            <button class="seg-btn quiz-filter" data-mode="oclock" type="button">只考整點</button>
+            <button class="seg-btn quiz-filter active" data-mode="mixed" type="button">整點＋半點</button>
+          </div>
+          <button id="quiz-restart-btn" class="secondary-btn compact-btn" type="button">🔄 重新開始</button>
+        </div>
+      </div>
+
+      <div id="quiz-stage" class="card quiz-card">
+        <div class="quiz-top-meta">
+          <div class="quiz-progress-text">第 <strong id="quiz-q-num">1</strong> / 8 題</div>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div id="quiz-progress-fill" class="quiz-progress-fill" style="width: 12.5%;"></div>
+          </div>
+          <div class="quiz-score-pill">答對：<strong id="quiz-score">0</strong> 題</div>
+        </div>
+
+        <div id="quiz-body" class="quiz-body"></div>
+
+        <div id="quiz-feedback" class="feedback-banner" aria-live="polite"></div>
+
+        <div id="quiz-footer-actions" class="action-row" style="display: none;">
+          <button id="quiz-next-btn" class="primary-btn" type="button">下一關 ➡️</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="card quiz-summary-card" style="display: none;"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>國小一年級數學互動教具｜認識時間（整點與半點）</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
